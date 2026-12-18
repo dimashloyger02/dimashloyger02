@@ -133,15 +133,10 @@ function getTimeUpdated(startDate) {
   };
 }
 
-console.log(getTimeUpdated('2026-02-01' + trophy))
-
-async function tester1(){
-  const r = await fetch('https://dimashloyger02.yhub.net/api/table_2/3', {
+function tester1(){
+  fetch('https://dimashloyger02.yhub.net/api/table_2/3', {
     headers: {}
-  });
-  datasaved1 = await r.json();
-  console.log(datasaved1);
-  wohsPlayer();
+  }).then(r => r.json()).then(json => { datasaved1 = json; wohsPlayer(); console.log(datasaved1); });
 }
 </script>
 
