@@ -25,5 +25,74 @@
 <noscript><div><img src="https://mc.yandex.ru/watch/104938077" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
 
+<style>
+body {
+        background: #000000;
+        font-family: 'Times';
+        color: #EFEFEF;
+        font-size: 20px;
+}
+</style>
+
+<div id="top1">null</div>
+<div id="top2">null</div>
+<div id="top3">null</div>
+<div id="top4">null</div>
+<div id="top5">null</div>
+<div id="top6">null</div>
+<div id="top7">null</div>
+<div id="top8">null</div>
+<div id="top9">null</div>
+
+<script>
+cosa = {}
+datasaved1 = null
+
+async function wohsPlayer(){
+
+const cosa = JSON.parse(datasaved1.data.test_1);
+console.log(cosa)
+
+dayyear = cosa.num12
+daysmonth = cosa.num11
+rates = cosa.num13
+days = cosa.num14
+target = cosa.num15
+
+topd1 = cosa.num1
+topd2 = cosa.num2
+topd4 = cosa.num3
+topd6 = cosa.num4
+topd7 = cosa.num5
+topd8 = cosa.num6
+topd9 = cosa.num7
+topd10 = cosa.num8
+topd11 = cosa.num9
+starttrophy = cosa.num10
+
+
+top1.innerHTML = `Баланс: ${topd1} RUB`
+top2.innerHTML = `Доход: ${topd2} RUB`
+top3.innerHTML = `Заработано: ${topd4} трофеев (${topd6} RUB)` 
+top4.innerHTML = `Осталось: ${topd7} RUB`
+top5.innerHTML = `Проценты придут в ${topd8}`
+top6.innerHTML = `Прошло ${topd9} дней`
+top7.innerHTML = `Зачисление: ${topd10} RUB (от ${topd4} 🏆)`
+top8.innerHTML = `Итого: ${topd11} RUB`
+top9.innerHTML = `Нужно: ${starttrophy} трофеев`
+}
+
+async function tester1(){
+  const r = await fetch('http://localhost:5000/api/db/table_2/3', {
+    headers: {}
+  });
+  datasaved1 = await r.json();
+  console.log(datasaved1);
+  wohsPlayer();
+}
+
+tester1()
+</script>
+
 <script src="https://cdn.jsdelivr.net/npm/eruda"></script>
 <script>eruda.init();</script>
