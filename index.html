@@ -63,9 +63,12 @@ async function wohsPlayer(){
   topd6  = cosa.earnedRub
   topd7  = cosa.remaining
   topd8  = cosa.payoutDate
-  topd9  = cosa.daysPassed
   topd10 = cosa.payout
   topd11 = cosa.total
+
+  // живой таймер: считаем от сдвинутой даты, кубки уже учтены в ней
+  daysmonth = getTimeUpdated(cosa.startDateTrophy)
+  topd9 = daysmonth.d
 
   top1.innerHTML = `Баланс: ${topd1} RUB`
   top2.innerHTML = `Доход: ${topd2} RUB`
