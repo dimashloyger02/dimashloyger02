@@ -35,14 +35,6 @@ body {
 </style>
 
 <div id="top1">null</div>
-<div id="top2">null</div>
-<div id="top3">null</div>
-<div id="top4">null</div>
-<div id="top5">null</div>
-<div id="top6">null</div>
-<div id="top7">null</div>
-<div id="top8">null</div>
-<div id="top9">null</div>
 
 <script>
 cosa = {}
@@ -51,36 +43,8 @@ datasaved1 = null
 async function wohsPlayer(){
   const cosa = JSON.parse(datasaved1.data.test_1);
   console.log(cosa)
-
-  rates        = cosa.rates
-  days         = cosa.days
-  target       = cosa.target
-  starttrophy  = cosa.targetTrophies
-
-  topd1  = cosa.balance
-  topd2  = cosa.income
-  topd4  = cosa.earnedTrophies
-  topd6  = cosa.earnedRub
-  topd7  = cosa.remaining
-  topd8  = cosa.payoutDate
-  topd10 = cosa.payout
-  topd11 = cosa.total
-
-  // живой таймер: считаем от сдвинутой даты, кубки уже учтены в ней
-  daysmonth = getTimeUpdated(cosa.startDateTrophy)
-  topd9 = daysmonth.d
-
-  top1.innerHTML = `Баланс: ${topd1} RUB`
-  top2.innerHTML = `Доход: ${topd2} RUB`
-  top3.innerHTML = `Заработано: ${topd4} трофеев (${topd6} RUB)`
-  top4.innerHTML = `Осталось: ${topd7} RUB`
-  top5.innerHTML = `Проценты придут в ${topd8}`
-  top6.innerHTML = `Прошло ${topd9} дней`
-  top7.innerHTML = `Зачисление: ${topd10} RUB (от ${topd4} 🏆)`
-  top8.innerHTML = `Итого: ${topd11} RUB`
-  top9.innerHTML = `Нужно: ${starttrophy} трофеев`
-}
-
+  }
+  
 tester1()
 
 // ---------- ТАЙМЕРЫ ----------
