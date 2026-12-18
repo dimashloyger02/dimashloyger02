@@ -49,37 +49,33 @@ cosa = {}
 datasaved1 = null
 
 async function wohsPlayer(){
+  const cosa = JSON.parse(datasaved1.data.test_1);
+  console.log(cosa)
 
-const cosa = JSON.parse(datasaved1.data.test_1);
-console.log(cosa)
+  rates        = cosa.rates
+  days         = cosa.days
+  target       = cosa.target
+  starttrophy  = cosa.targetTrophies
 
-dayyear = cosa.num12
-daysmonth = cosa.num11
-rates = cosa.num13
-days = cosa.num14
-target = cosa.num15
+  topd1  = cosa.balance
+  topd2  = cosa.income
+  topd4  = cosa.earnedTrophies
+  topd6  = cosa.earnedRub
+  topd7  = cosa.remaining
+  topd8  = cosa.payoutDate
+  topd9  = cosa.daysPassed
+  topd10 = cosa.payout
+  topd11 = cosa.total
 
-topd1 = cosa.num1
-topd2 = cosa.num2
-topd4 = cosa.num3
-topd6 = cosa.num4
-topd7 = cosa.num5
-topd8 = cosa.num6
-topd9 = cosa.num7
-topd10 = cosa.num8
-topd11 = cosa.num9
-starttrophy = cosa.num10
-
-
-top1.innerHTML = `Баланс: ${topd1} RUB`
-top2.innerHTML = `Доход: ${topd2} RUB`
-top3.innerHTML = `Заработано: ${topd4} трофеев (${topd6} RUB)` 
-top4.innerHTML = `Осталось: ${topd7} RUB`
-top5.innerHTML = `Проценты придут в ${topd8}`
-top6.innerHTML = `Прошло ${topd9} дней`
-top7.innerHTML = `Зачисление: ${topd10} RUB (от ${topd4} 🏆)`
-top8.innerHTML = `Итого: ${topd11} RUB`
-top9.innerHTML = `Нужно: ${starttrophy} трофеев`
+  top1.innerHTML = `Баланс: ${topd1} RUB`
+  top2.innerHTML = `Доход: ${topd2} RUB`
+  top3.innerHTML = `Заработано: ${topd4} трофеев (${topd6} RUB)`
+  top4.innerHTML = `Осталось: ${topd7} RUB`
+  top5.innerHTML = `Проценты придут в ${topd8}`
+  top6.innerHTML = `Прошло ${topd9} дней`
+  top7.innerHTML = `Зачисление: ${topd10} RUB (от ${topd4} 🏆)`
+  top8.innerHTML = `Итого: ${topd11} RUB`
+  top9.innerHTML = `Нужно: ${starttrophy} трофеев`
 }
 
 async function tester1(){
