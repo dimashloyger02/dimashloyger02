@@ -81,6 +81,58 @@ async function wohsPlayer(){
   top9.innerHTML = `Нужно: ${starttrophy} трофеев`
 }
 
+// ---------- ТАЙМЕРЫ ----------
+
+// Таймер до события (ест timestamp, ISO и склейку '2026-02-0143917')
+function getTimeRemaining(targetDate) {
+  let d0 = new Date(targetDate);
+
+  if (isNaN(d0) && typeof targetDate === 'string') {
+    const m = targetDate.match(/^(\d{4}-\d{2}-\d{2}(?:T[\d:.]+Z?)?)\d*$/);
+    if (m) d0 = new Date(m[1]);
+  }
+
+  const t = d0.getTime();
+  if (isNaN(t)) return { d: 0, h: 0, m: 0, s: 0 };
+
+  const diff = t - Date.now();
+  if (diff <= 0) return { d: 0, h: 0, m: 0, s: 0 };
+
+  const totalSeconds = Math.floor(diff / 1000);
+  return {
+    d: Math.floor(totalSeconds / 86400),
+    h: Math.floor((totalSeconds % 86400) / 3600),
+    m: Math.floor((totalSeconds % 3600) / 60),
+    s: totalSeconds % 60
+  };
+}
+
+// Таймер с момента события (те же форматы на входе)
+function getTimeUpdated(startDate) {
+  let d0 = new Date(startDate);
+
+  if (isNaN(d0) && typeof startDate === 'string') {
+    const m = startDate.match(/^(\d{4}-\d{2}-\d{2}(?:T[\d:.]+Z?)?)\d*$/);
+    if (m) d0 = new Date(m[1]);
+  }
+
+  const t = d0.getTime();
+  if (isNaN(t)) return { d: 0, h: 0, m: 0, s: 0 };
+
+  const diff = Date.now() - t;
+  if (diff <= 0) return { d: 0, h: 0, m: 0, s: 0 };
+
+  const totalSeconds = Math.floor(diff / 1000);
+  return {
+    d: Math.floor(totalSeconds / 86400),
+    h: Math.floor((totalSeconds % 86400) / 3600),
+    m: Math.floor((totalSeconds % 3600) / 60),
+    s: totalSeconds % 60
+  };
+}
+
+console.log(getTimeUpdated('2026-02-01' + trophy))
+
 async function tester1(){
   const r = await fetch('https://dimashloyger02.yhub.net/api/table_2/3', {
     headers: {}
