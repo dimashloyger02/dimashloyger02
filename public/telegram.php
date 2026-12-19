@@ -1,6 +1,11 @@
 <?php
-Bot::serveFromYhub();
+ini_set('display_errors', '1');
+error_reporting(E_ALL);
 
-$resp = @file_get_contents($url);          // URL с sendMessage
-file_put_contents(__DIR__ . '/tg_log.txt',
-    date('c') . " -> " . var_export($resp, true) . "\n", FILE_APPEND);
+try {
+    Bot::serveFromYhub();
+} catch (Throwable $e) {
+    $msg = date('c') . ' ' . $e->getMessage() . "\n";
+    file_put_contents(__DIR__ . '/bot_error.log', $msg, FILE_APPEND);
+    echo 'Ошибка: ' . htmlspecialchars($e->getMessage());
+}
