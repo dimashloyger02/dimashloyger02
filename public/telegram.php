@@ -29,7 +29,7 @@ if (isset($update['message'])) {
         $url = "https://api.telegram.org/bot{$token}/sendMessage?chat_id={$chat}&text="
             . urlencode($reply);
         $resp = @file_get_contents($url);
-        file_put_contents(__DIR__ . '/../tg_log.txt',
+        file_put_contents(__DIR__ . '/tg_log.txt',
             date('c') . " chat={$chat} text={$text} resp=" . var_export($resp, true) . "\n",
             FILE_APPEND);
 
