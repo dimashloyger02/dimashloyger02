@@ -98,17 +98,16 @@ if (isset($update['message'])) {
 
                     $rich = "<h2>🏆 {$evName} — топ</h2>"
                           . "<table bordered>"
-                          . "<tr><th>#</th><th>Игрок</th><th>Трофеи</th><th>Пуш</th><th>🔥</th></tr>";
+                          . "<tr><th>#</th><th>Игрок</th><th>Пуш</th><th>🔥</th></tr>";
 
                     $i = 1;
-                    foreach (array_slice($items, 0, 10) as $p) {
+                    foreach ($items as $p) {
                         $name   = htmlspecialchars((string)($p['playerName'] ?? '?'));
-                        $tr     = number_format($p['playerTrophies'] ?? 0, 0, '', ' ');
                         $push   = '+' . number_format($p['pushedTrophies'] ?? 0, 0, '', ' ');
                         $streak = $p['winstreak'] ?? 0;
 
                         $rich .= '<tr><td>' . ($i === 1 ? "<mark>{$i}</mark>" : $i)
-                               . "</td><td>{$name}</td><td>{$tr}</td><td>{$push}</td><td>{$streak}</td></tr>";
+                               . "</td><td>{$name}</td><td>{$push}</td><td>{$streak}</td></tr>";
                         $i++;
                     }
 
