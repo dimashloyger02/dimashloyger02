@@ -4,6 +4,24 @@ $env = parse_ini_file(__DIR__ . '/../.env');
 $token   = $env['TELEGRAM_TOKEN'] ?? '';
 $chat_id = $env['CHAT_ID'] ?? '';
 
+// --- отправка сообщения в Telegram ---
+function api_send($chat, $text) {
+    global $token;
+    $url = "https://api.telegram.org/bot{$token}/sendMessage?chat_id={$chat}&text="
+        . urlencode($text);
+    return @file_get_contents($url);
+}
+
+// --- лог: пробуем корень, затем public; если никуда нельзя — просто молчим ---
+function log_write($line) {
+    foreach ([__DIR__ . '/../tg_log.txt', __DIR__ . '/tg_log.txt'] as $f) {
+        if (@file_put_contents($f, $line, FILE_APPEND) !== false) {
+            return true;
+        }
+    }
+    return false;
+}
+
 $update = json_decode(file_get_contents('php://input'), true);
 
 if (isset($update['message'])) {
@@ -12,30 +30,24 @@ if (isset($update['message'])) {
 
     if ($chat_id === '' || (string)$chat === (string)$chat_id) {
 
-        // --- выбор ответа по тексту ---
         if ($text === '/start') {
             $reply = "Привет! Я бот твоего каталога 🎮\n\n"
                    . "Команды:\n"
                    . "/start — показать это меню\n"
-                   . "/products — список товаров (скоро)";
-        } elseif ($text === '/products') {
-            $reply = 'Команда /products в разработке — скоро здесь будет список товаров.';
+                   . "/brawl — BrawlTools (скоро)";
+        } elseif ($text === '/brawl') {
+            $reply = 'Команда /brawl в разработке — скоро здесь будет топ из BrawlTools.';
         } elseif (mb_strtolower($text) === 'привет' || mb_strtolower($text) === 'hello') {
             $reply = 'Привет! Напиши /start, чтобы увидеть, что я умею.';
         } else {
-            $reply = 'Эхо: ' . $text;   // пока оставляем эхо для всего остального
+            $reply = 'Эхо: ' . $text;
         }
 
-        $url = "https://api.telegram.org/bot{$token}/sendMessage?chat_id={$chat}&text="
-            . urlencode($reply);
-        $resp = @file_get_contents($url);
-        file_put_contents(__DIR__ . '/tg_log.txt',
-            date('c') . " chat={$chat} text={$text} resp=" . var_export($resp, true) . "\n",
-            FILE_APPEND);
+        api_send($chat, $reply);
+        log_write(date('c') . " chat={$chat} text={$text}\n");
 
     } else {
-        file_put_contents(__DIR__ . '/tg_log.txt',
-            date('c') . " чужой chat={$chat} — промолчал\n", FILE_APPEND);
+        log_write(date('c') . " чужой chat={$chat} — промолчал\n");
     }
 }
 
