@@ -1,6 +1,6 @@
 <?php
-$token = '';           // вставить токен на время теста, потом удалить
-$chat_id = '';         // твой Telegram ID: только тебе бот отвечает
+$token = '8318160592:AAEz8WBliu1gE9wp7solUfpp22mlvzFrdOY';           // вставить токен на время теста, потом удалить
+$chat_id = '1763784339';         // твой Telegram ID: только тебе бот отвечает
 
 $update = json_decode(file_get_contents('php://input'), true);
 
