@@ -34,7 +34,7 @@ if (isset($update['message'])) {
             FILE_APPEND);
 
     } else {
-        file_put_contents(__DIR__ . '/../tg_log.txt',
+        file_put_contents(__DIR__ . '/tg_log.txt',
             date('c') . " чужой chat={$chat} — промолчал\n", FILE_APPEND);
     }
 }
