@@ -1,12 +1,6 @@
 <?php
-$update = json_decode(file_get_contents('php://input'), true);
+Bot::serveFromYhub();
 
-if (isset($update['message'])) {
-    $chat = $update['message']['chat']['id'];
-    $text = $update['message']['text'] ?? '';
-    file_get_contents("https://api.telegram.org/bot" . getenv('BOT_TOKEN') .
-        "/sendMessage?chat_id={$chat}&text=" . urlencode('Эхо: ' . $text));
-}
-
-http_response_code(200);
-echo 'ok';
+$resp = @file_get_contents($url);          // URL с sendMessage
+file_put_contents(__DIR__ . '/tg_log.txt',
+    date('c') . " -> " . var_export($resp, true) . "\n", FILE_APPEND);
