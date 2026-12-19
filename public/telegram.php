@@ -12,16 +12,6 @@ function api_send($chat, $text) {
     return @file_get_contents($url);
 }
 
-// --- лог: пробуем корень, затем public; если никуда нельзя — просто молчим ---
-function log_write($line) {
-    foreach ([__DIR__ . '/../tg_log.txt', __DIR__ . '/tg_log.txt'] as $f) {
-        if (@file_put_contents($f, $line, FILE_APPEND) !== false) {
-            return true;
-        }
-    }
-    return false;
-}
-
 $update = json_decode(file_get_contents('php://input'), true);
 
 if (isset($update['message'])) {
@@ -44,10 +34,6 @@ if (isset($update['message'])) {
         }
 
         api_send($chat, $reply);
-        log_write(date('c') . " chat={$chat} text={$text}\n");
-
-    } else {
-        log_write(date('c') . " чужой chat={$chat} — промолчал\n");
     }
 }
 
